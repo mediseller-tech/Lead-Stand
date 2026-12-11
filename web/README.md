@@ -47,14 +47,12 @@ Vite inlines the `VITE_` variables at build time, so they must exist when `npm r
 
 ## Supabase setup this app expects
 
-- Apply the migrations in `../supabase/migrations`.
-- Auth is email + password only and invite-only. In the Supabase Dashboard turn **off** "Allow new users to sign up" and create users under Authentication > Users. The app has no sign-up, magic-link or password-reset screens.
-- New users get an inactive `sales` profile and see an "awaiting approval" screen until an admin approves them in **Admin > Users**.
-- The very first admin cannot approve themselves, so promote them once in the SQL editor:
+Full walkthrough: [`../docs/SETUP.md`](../docs/SETUP.md). In short:
 
-  ```sql
-  update public.profiles set role = 'admin', is_active = true where email = 'you@example.com';
-  ```
+- Apply the migrations in `../supabase/migrations`.
+- Auth is email + password only and invite-only. In the Supabase Dashboard turn **off** "Allow new users to sign up" and add users under Authentication > Users. The app has no sign-up, magic-link or password-reset screens.
+- New users get an inactive `sales` profile and see an "awaiting approval" screen until an admin approves them in **Admin > Users**.
+- The first admin cannot approve themselves: run `../supabase/seed/bootstrap_admin.sql` once (with your admin's email) in the SQL editor.
 
 ## Access model in the UI
 
