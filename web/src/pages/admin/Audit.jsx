@@ -49,12 +49,20 @@ export default function Audit() {
                 <tr key={row.id}>
                   <td className="nowrap">{formatTime(row.occurred_at)}</td>
                   <td>
-                    {row.actor_id ? <code title={row.actor_id}>{shortId(row.actor_id)}</code> : <span className="muted">system</span>}
+                    {row.actor_id ? (
+                      <code title={row.actor_id}>{shortId(row.actor_id)}</code>
+                    ) : (
+                      <span className="muted">system</span>
+                    )}
                   </td>
                   <td>{row.action}</td>
                   <td>
                     {row.entity ?? <span className="muted">–</span>}
-                    {row.entity_id && <code className="entity-id" title={row.entity_id}>{shortId(row.entity_id)}</code>}
+                    {row.entity_id && (
+                      <code className="entity-id" title={row.entity_id}>
+                        {shortId(row.entity_id)}
+                      </code>
+                    )}
                   </td>
                   <td>
                     <Detail value={row.detail} />

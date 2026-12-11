@@ -17,8 +17,8 @@ export default function SetupScreen() {
           </li>
         </ul>
         <p className="muted">
-          Locally, copy <code>.env.example</code> to <code>.env</code>. On Cloudflare, add them as build variables. Never
-          use the database password or the secret key here.
+          Locally, copy <code>.env.example</code> to <code>.env</code>. On Cloudflare, add them as build variables.
+          Never use the database password or the secret key here.
         </p>
       </section>
     </div>

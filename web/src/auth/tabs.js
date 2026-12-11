@@ -5,7 +5,13 @@ import { useAuth } from './AuthProvider'
 // The nav, the route guards and the landing redirect all read this list.
 const TABS = [
   { id: 'live', to: '/live', label: 'Live Leads', icon: 'bolt', allowed: (auth) => auth.can('live_leads') },
-  { id: 'broadcast', to: '/broadcast', label: 'Broadcast', icon: 'megaphone', allowed: (auth) => auth.can('broadcast') },
+  {
+    id: 'broadcast',
+    to: '/broadcast',
+    label: 'Broadcast',
+    icon: 'megaphone',
+    allowed: (auth) => auth.can('broadcast'),
+  },
   { id: 'admin', to: '/admin', label: 'Admin', icon: 'shield', allowed: (auth) => auth.isAdmin },
 ]
 

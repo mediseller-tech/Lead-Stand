@@ -9,11 +9,7 @@ const AuthContext = createContext(null)
 const NO_PROFILE = { userId: null, profile: null, error: null }
 
 async function fetchOwnProfile(userId) {
-  const { data, error } = await supabase
-    .from('profiles')
-    .select(PROFILE_COLUMNS)
-    .eq('id', userId)
-    .maybeSingle()
+  const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle()
   return { userId, profile: data ?? null, error: error ? error.message : null }
 }
 

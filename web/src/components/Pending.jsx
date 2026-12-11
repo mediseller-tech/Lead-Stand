@@ -17,8 +17,8 @@ export default function Pending() {
         <img className="logo-img big" src="/logo.jpg" alt="Mediseller" />
         <h1>Your account is awaiting administrator approval</h1>
         <p className="muted">
-          Signed in as <strong className="break">{user.email}</strong>. You will get access as soon as an
-          administrator approves your account.
+          Signed in as <strong className="break">{user.email}</strong>. You will get access as soon as an administrator
+          approves your account.
         </p>
         <button type="button" className="btn ghost" onClick={check} disabled={checking}>
           {checking ? 'Checking…' : 'Check again'}
